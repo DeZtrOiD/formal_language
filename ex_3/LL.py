@@ -6,11 +6,9 @@ class Transition:
     push: tuple[str, ...] = ()
 
 
-class LL:
-    def __init__(
-        self, parsing_table: dict[tuple[str, frozenset[str]], Transition], alphabet: set[str], start: str
-    ) -> None:
-        self.parsing_table: dict[tuple[str, frozenset[str]], Transition] = parsing_table
+class LL_1:
+    def __init__(self, parsing_table: dict[tuple[str, str], Transition], alphabet: set[str], start: str) -> None:
+        self.parsing_table: dict[tuple[str, str], Transition] = parsing_table
         self.alphabet: set[str] = alphabet
         self.start: str = start
 
@@ -35,8 +33,8 @@ class LL:
                 if verbose:
                     print(f"Matched terminal: {symbol}")
                 return True
-            elif (top, frozenset([symbol])) in self.parsing_table:
-                transition = self.parsing_table[(top, frozenset([symbol]))]
+            elif (top, symbol) in self.parsing_table:
+                transition = self.parsing_table[(top, symbol)]
                 if transition == Transition():
                     transition = Transition(("ε",))
                 else:

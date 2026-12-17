@@ -1,18 +1,18 @@
-from LL import LL, Transition
+from LL import LL_1, Transition
 
 parsing_table = {
-    ("S", frozenset({"a"})): Transition(("a", "A", "B")),
-    ("A", frozenset({"b"})): Transition(("b", "C")),
-    ("B", frozenset({"c"})): Transition(("c", "A")),
-    ("C", frozenset({"d"})): Transition(("d", "D")),
-    ("C", frozenset({"x"})): Transition(("x", "J")),
-    ("D", frozenset({"f"})): Transition(("f",)),
-    ("J", frozenset({"b"})): Transition(("b", "K")),
-    ("K", frozenset({"b"})): Transition(("J",)),
-    ("K", frozenset({"c"})): Transition(()),
-    ("K", frozenset({""})): Transition(()),
+    ("S", "a"): Transition(("a", "A", "B")),
+    ("A", "b"): Transition(("b", "C")),
+    ("B", "c"): Transition(("c", "A")),
+    ("C", "d"): Transition(("d", "D")),
+    ("C", "x"): Transition(("x", "J")),
+    ("D", "f"): Transition(("f",)),
+    ("J", "b"): Transition(("b", "K")),
+    ("K", "b"): Transition(("J",)),
+    ("K", "c"): Transition(()),
+    ("K", ""): Transition(()),
 }
 
 
-def init_example() -> LL:
-    return LL(parsing_table=parsing_table, alphabet={"a", "b", "c", "d", "f", "x"}, start="S")
+def init_example() -> LL_1:
+    return LL_1(parsing_table=parsing_table, alphabet={"a", "b", "c", "d", "f", "x"}, start="S")
